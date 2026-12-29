@@ -54,14 +54,29 @@ _API_META: dict[str, dict[str, Any]] = {
 }
 
 
+def _find_openssl() -> str | None:
+    """Locate an OpenSSL CLI binary on PATH or standard Git-for-Windows paths."""
+    found = shutil.which("openssl")
+    if found:
+        return found
+    for candidate in (
+        Path(r"C:\Program Files\Git\usr\bin\openssl.exe"),
+        Path(r"C:\Program Files\Git\mingw64\bin\openssl.exe"),
+    ):
+        if candidate.is_file():
+            return str(candidate)
+    return None
+
+
 def generate_self_signed_cert(directory: Path) -> tuple[Path, Path]:
     """Generate an ephemeral self-signed cert/key for 127.0.0.1 using openssl."""
-    if shutil.which("openssl") is None:
+    openssl_bin = _find_openssl()
+    if openssl_bin is None:
         raise RuntimeError("openssl is required to generate ephemeral TLS certificates for MockSynologyServer")
     cert_path = directory / "mock-dsm.pem"
     key_path = directory / "mock-dsm.key"
     cmd = [
-        "openssl",
+        openssl_bin,
         "req",
         "-x509",
         "-newkey",

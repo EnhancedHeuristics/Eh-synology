@@ -18,10 +18,15 @@ from syno.audit import run_audit
 from syno.catalog import list_apis
 from syno.client import SynologyClient, SynologyReadOnlyError
 from syno.config import SynologyConfig
-from syno.mock_server import MockSynologyServer, MockSynologyState, run_self_test
+from syno.mock_server import MockSynologyServer, MockSynologyState, _find_openssl, run_self_test
 
 
 class TestMockSimulation(unittest.TestCase):
+    def test_find_openssl_returns_executable_or_none(self) -> None:
+        found = _find_openssl()
+        if found is not None:
+            self.assertTrue(Path(found).is_file())
+
     def test_self_test_covers_all_28_apis_and_7_scenarios(self) -> None:
         res = run_self_test()
         self.assertEqual(res["status"], "ok")
