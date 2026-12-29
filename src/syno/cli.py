@@ -232,7 +232,7 @@ def cmd_audit(argv: list[str] | None = None) -> int:
         if args.html_out:
             out_path = Path(args.html_out)
             out_path.parent.mkdir(parents=True, exist_ok=True)
-            out_path.write_text(render_audit_html(report), encoding="utf-8")
+            out_path.write_text(render_audit_html(report), encoding="utf-8", newline="\n")
         if args.format == "json":
             _emit_json(report, extra_secrets=secrets)
         else:
