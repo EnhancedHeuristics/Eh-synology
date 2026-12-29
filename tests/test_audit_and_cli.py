@@ -89,6 +89,19 @@ class TestAuditAndCli(unittest.TestCase):
                 os.chdir(old_cwd)
 
     def test_cli_audit_fail_on_thresholds(self) -> None:
+        class _AuditDummyClient:
+            def __init__(self, cfg):
+                self.cfg = cfg
+
+            def __enter__(self):
+                return self
+
+            def __exit__(self, *args):
+                return None
+
+            def _known_secrets(self):
+                return ()
+
         cases = [
             ({"PASS": 3, "WARN": 0, "FAIL": 0, "UNKNOWN": 0}, {"never": 0, "fail": 0, "warn": 0, "unknown": 0}),
             ({"PASS": 2, "WARN": 0, "FAIL": 0, "UNKNOWN": 1}, {"never": 0, "fail": 0, "warn": 0, "unknown": 1}),
@@ -105,6 +118,7 @@ class TestAuditAndCli(unittest.TestCase):
             for mode, want_rc in expected.items():
                 out = io.StringIO()
                 with (
+                    patch("syno.cli.SynologyClient", _AuditDummyClient),
                     patch("syno.cli.run_audit", return_value=fake_report),
                     patch.dict(os.environ, {}, clear=True),
                     contextlib.redirect_stdout(out),
