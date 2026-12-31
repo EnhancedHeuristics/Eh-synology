@@ -8,3 +8,4 @@ Tasks best performed directly in the DSM web UI with an operator verifying promp
 4. **Immutable snapshots (DSM 7.2+)**: `Snapshot Replication > Snapshots > Settings > Enable immutable snapshots`.
 5. **QuickConnect / Tailscale / VPN**: Evaluate exposure carefully; prefer Tailscale/WireGuard VPN or LAN-only firewall profiles over exposing DSM ports publicly.
 6. **Auto Block & Firewall**: `Control Panel > Security > Protection` and `Control Panel > Security > Firewall`.
+7. **Terminal & SNMP (SSH)**: `Control Panel > Terminal & SNMP > Enable SSH service` — restrict SSH to management LAN/VPN subnets, keep `PermitRootLogin` disabled, prefer `ecdsa-sha2-nistp521` / `ecdsa-sha2-nistp384` (`ssh-keygen -t ecdsa -b 521`) keys and OpenSSH PQC KEX (`mlkem768x25519-sha256` with `sntrup761x25519-sha512` / `>= P-384` fallback where supported), and audit with `scripts/dsm/security/check_dsm_exposure.sh`.

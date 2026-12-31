@@ -80,6 +80,9 @@ Synology DSM routes reads and writes through `/webapi/entry.cgi` and often uses 
 - **CLI**: Mutating or unallowlisted calls fail unless `--allow-writes` is explicitly passed.
 - **MCP**: Dual-lock — writes require **both** `SYNO_MCP_ALLOW_WRITES=1` in the server process environment **and** `confirm_write: true` on the tool call.
 
+- **TLS Verification**: Enabled by default; prefer `SYNO_CA_BUNDLE` / `--ca-bundle <pem>` for self-signed NAS certificates (`--insecure-local` is strictly LAN/loopback-only).
+- **SSH Hardening (`>= P-384` & OpenSSH PQC)**: Operator/host SSH guidance uses `ecdsa-sha2-nistp521` / `ecdsa-sha2-nistp384` (`ssh-keygen -t ecdsa -b 521`) and prioritizes `mlkem768x25519-sha256` with `sntrup761x25519-sha512`, `ecdh-sha2-nistp521`, and `ecdh-sha2-nistp384` fallback (see [knowledge/ssh-and-task-scheduler.md](./knowledge/ssh-and-task-scheduler.md)).
+
 ## Use as an Antigravity Plugin or Workspace
 
 - **As a workspace**: Open this folder directly — `.agents/skills.json` registers `skills/`, and `AGENTS.md` loads workspace guardrails.

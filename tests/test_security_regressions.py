@@ -643,11 +643,77 @@ class TestP1LifecycleAndMonitoringRegressions(unittest.TestCase):
             )
             self.assertEqual(res_healthy.returncode, 0)
 
+            # Mock ss + sshd for non-breaking KexAlgorithms / HostKey posture & PermitRootLogin checks
+            ss_bin = Path(empty_bin) / "ss"
+            ss_bin.write_text("#!/bin/sh\nprintf 'State\\tRecv-Q\\tSend-Q\\tLocal Address:Port\\tPeer Address:Port\\nLISTEN\\t0\\t128\\t0.0.0.0:22\\t0.0.0.0:*\\n'\n", encoding="utf-8")
+            ss_bin.chmod(0o755)
+            sshd_bin = Path(empty_bin) / "sshd"
+            sshd_bin.write_text(
+                "#!/bin/sh\n"
+                "printf 'port 22\\npermitrootlogin no\\nkexalgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,ecdh-sha2-nistp521,ecdh-sha2-nistp384\\nhostkey /etc/ssh/ssh_host_ecdsa_key\\n'\n",
+                encoding="utf-8",
+            )
+            sshd_bin.chmod(0o755)
+            res_pqc = subprocess.run(
+                [sh_bin, str(ROOT / "scripts/dsm/security/check_dsm_exposure.sh")],
+                env={"PATH": empty_bin},
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res_pqc.returncode, 0, msg=res_pqc.stdout + res_pqc.stderr)
+            self.assertIn("PASS: Post-quantum KEX (mlkem768x25519-sha256)", res_pqc.stdout)
+            self.assertNotIn("WARN: Legacy <384-bit KEX", res_pqc.stdout)
+
+            # Legacy KEX / Ed25519 HostKey remains advisory-only (exit 0)
+            sshd_bin.write_text(
+                "#!/bin/sh\n"
+                "printf 'port 22\\npermitrootlogin no\\nkexalgorithms curve25519-sha256,ecdh-sha2-nistp256\\nhostkey /etc/ssh/ssh_host_ed25519_key\\n'\n",
+                encoding="utf-8",
+            )
+            res_legacy = subprocess.run(
+                [sh_bin, str(ROOT / "scripts/dsm/security/check_dsm_exposure.sh")],
+                env={"PATH": empty_bin},
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res_legacy.returncode, 0, msg=res_legacy.stdout + res_legacy.stderr)
+            self.assertIn("WARN: Legacy <384-bit KEX", res_legacy.stdout)
+            self.assertIn("INFO: Legacy <384-bit SSH key type", res_legacy.stdout)
+
+            # PermitRootLogin yes must still fail with exit 1
+            sshd_bin.write_text(
+                "#!/bin/sh\n"
+                "printf 'port 22\\npermitrootlogin yes\\nkexalgorithms mlkem768x25519-sha256,ecdh-sha2-nistp521\\n'\n",
+                encoding="utf-8",
+            )
+            res_root = subprocess.run(
+                [sh_bin, str(ROOT / "scripts/dsm/security/check_dsm_exposure.sh")],
+                env={"PATH": empty_bin},
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            self.assertEqual(res_root.returncode, 1, msg=res_root.stdout + res_root.stderr)
+            self.assertIn("FAIL: PermitRootLogin yes", res_root.stdout)
+
         # Verify partition filter pattern in get_storage_smart_summary.sh
         smart_src = (ROOT / "scripts/dsm/diagnostics/get_storage_smart_summary.sh").read_text(encoding="utf-8")
         self.assertIn("/dev/sata*p[0-9]*", smart_src)
         self.assertIn("/dev/sd[a-z][0-9]*", smart_src)
         self.assertIn("rc & 252", smart_src)
+
+    def test_check_dsm_exposure_ssh_pqc_static_contract(self) -> None:
+        exp_src = (ROOT / "scripts/dsm/security/check_dsm_exposure.sh").read_text(encoding="utf-8")
+        self.assertTrue(exp_src.startswith("#!/bin/sh\nset -eu\n") or "#!/bin/sh\n" in exp_src)
+        self.assertIn("mlkem768x25519-sha256", exp_src)
+        self.assertIn("sntrup761x25519-sha512", exp_src)
+        self.assertIn("ecdh-sha2-nistp521", exp_src)
+        self.assertIn("ecdh-sha2-nistp384", exp_src)
+        self.assertIn("ecdsa-sha2-nistp521", exp_src)
+        self.assertNotRegex(exp_src, r"(?m)(?:^|[;&|]\s*)\[\[\s")
+        self.assertNotIn("set -o pipefail", exp_src)
 
     def test_p1_10_empty_sid_fails_device_id_forwarded_and_persistent_mcp_session(self) -> None:
         # Empty sid must fail loudly
