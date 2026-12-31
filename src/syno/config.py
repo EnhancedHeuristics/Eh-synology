@@ -219,7 +219,7 @@ class SynologyConfig:
     password: str = field(default="", repr=False)
     otp_code: str = field(default="", repr=False)
     device_id: str = field(default="", repr=False)
-    session: str = "titanhold_synology"
+    session: str = "eh_synology"
     ca_bundle: str = ""
     timeout: float = 30.0
     allow_insecure_local: bool = False
@@ -318,7 +318,7 @@ def load_config(
         raise ValueError(f"SYNO_CA_BUNDLE file not found: {ca_bundle}")
 
     timeout = timeout_override if timeout_override is not None else _parse_timeout(_get("SYNO_TIMEOUT"))
-    session = _get("SYNO_SESSION").strip() or "titanhold_synology"
+    session = _get("SYNO_SESSION").strip() or "eh_synology"
 
     return SynologyConfig(
         url=url,

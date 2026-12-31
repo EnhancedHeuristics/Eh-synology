@@ -1,12 +1,12 @@
 {
   "mcpServers": {
-    "titanhold-synology": {
+    "eh-synology": {
       "command": "uv",
       "args": [
         "run",
         "--offline",
         "--directory",
-        "/absolute/path/to/titanhold-synology",
+        "/absolute/path/to/Eh-synology",
         "python",
         "scripts/syno_mcp_server.py"
       ],

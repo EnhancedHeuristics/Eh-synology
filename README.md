@@ -1,11 +1,11 @@
-# titanhold-synology
+# Eh-synology
 
 > [!WARNING]
-> **Status: Alpha — Active Development, Not Ready for Public Use.** `titanhold-synology` is in an early Alpha stage and under active development; APIs, scripts, schemas, and interfaces may change without notice and it is not yet ready for production or public use. Beta builds are planned for Q1 2027.
+> **Status: Alpha — Active Development, Not Ready for Public Use.** `Eh-synology` is in an early Alpha stage and under active development; APIs, scripts, schemas, and interfaces may change without notice and it is not yet ready for production or public use. Beta builds are planned for Q1 2027.
 
 Dual-use standalone toolkit **and** Antigravity plugin for **Synology NAS (DSM 7.x)**: zero-dependency Python WebAPI client, compact 2-tool MCP server (`syno_search` + `syno_execute`), BusyBox `ash` Task Scheduler scripts, declarative blueprints, knowledge base, and real-TLS loopback mock testing.
 
-Part of the TitanHold.ca infrastructure toolkit family.
+Part of the EnhancedHeuristics.ca (Eh) infrastructure toolkit family.
 
 > **Git SHA-256**: This repository uses the **SHA-256** Git object format (`64`-character commit IDs; requires Git 2.30+, 2.41+ recommended).
 
@@ -18,7 +18,7 @@ Part of the TitanHold.ca infrastructure toolkit family.
 ## Structure
 
 ```text
-titanhold-synology/
+Eh-synology/
 ├── plugin.json                # Antigravity plugin manifest
 ├── assets/logo.svg            # Square plugin icon (transparent background)
 ├── .agents/skills.json        # Exposes top-level skills/ in workspace mode
@@ -86,4 +86,4 @@ Synology DSM routes reads and writes through `/webapi/entry.cgi` and often uses 
 ## Use as an Antigravity Plugin or Workspace
 
 - **As a workspace**: Open this folder directly — `.agents/skills.json` registers `skills/`, and `AGENTS.md` loads workspace guardrails.
-- **As a plugin**: Copy or symlink this repo into `~/.gemini/config/plugins/titanhold-synology/`.
+- **As a plugin**: Copy or symlink this repo into `~/.gemini/config/plugins/eh-synology/`.

@@ -1,16 +1,16 @@
 {
-  "name": "titanhold-synology",
-  "displayName": "TitanHold Synology DSM Toolkit",
+  "name": "eh-synology",
+  "displayName": "Eh Synology DSM Toolkit",
   "version": "0.1.0",
   "logo": "assets/logo.svg",
   "description": "Skills, Python WebAPI toolkit, MCP server, DSM ash scripts, blueprints, and knowledge base for Synology NAS (DSM 7.x).",
   "author": {
-    "name": "Andrew D. Paolucci (TitanHold.ca)"
+    "name": "Andrew D. Paolucci (EnhancedHeuristics.ca)"
   },
-  "homepage": "https://titanhold.ca",
+  "homepage": "https://enhancedheuristics.ca",
   "repository": {
     "type": "git",
-    "url": "https://github.com/TitanHold/titanhold-synology"
+    "url": "https://github.com/EnhancedHeuristics/Eh-synology"
   },
   "suggestedPrompts": [
     "Search the Synology SYNO.* API registry for storage pool and SMART endpoints",

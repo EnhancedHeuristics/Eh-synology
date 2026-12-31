@@ -1,4 +1,4 @@
-# titanhold-synology — Workspace Instructions (`AGENTS.md`)
+# Eh-synology — Workspace Instructions (`AGENTS.md`)
 
 Dual-use standalone repository **and** Antigravity plugin for Synology NAS devices (DSM 7.x): WebAPI (`entry.cgi` / `SYNO.*`) tooling, 2-tool MCP server, busybox `ash` Task Scheduler scripts, declarative blueprints, knowledge base, and offline verification harnesses.
 

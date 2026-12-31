@@ -325,7 +325,7 @@ class SynologyClient:
             {k: (json.dumps(v) if isinstance(v, (dict, list)) else str(v)) for k, v in params.items() if v is not None}
         )
         base_url = f"{base}/webapi/{safe_cgi}"
-        headers = {"Accept": "application/json", "User-Agent": "titanhold-synology/0.1.0"}
+        headers = {"Accept": "application/json", "User-Agent": "eh-synology/0.1.0"}
         if self._syno_token:
             headers["X-SYNO-TOKEN"] = self._syno_token
 

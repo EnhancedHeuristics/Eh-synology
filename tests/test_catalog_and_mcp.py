@@ -32,7 +32,7 @@ class TestCatalogAndMcp(unittest.TestCase):
         cfg = SynologyConfig()
         init = handle_jsonrpc_message({"jsonrpc": "2.0", "id": 1, "method": "initialize", "params": {}}, cfg)
         assert init is not None
-        self.assertEqual(init["result"]["serverInfo"]["name"], "titanhold-synology")
+        self.assertEqual(init["result"]["serverInfo"]["name"], "eh-synology")
 
         listed = handle_jsonrpc_message({"jsonrpc": "2.0", "id": 2, "method": "tools/list"}, cfg)
         assert listed is not None
