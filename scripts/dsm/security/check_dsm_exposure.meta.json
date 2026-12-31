@@ -1,7 +1,7 @@
 {
   "id": "check-dsm-exposure",
   "name": "Check DSM Listening Exposure",
-  "description": "Lists listening TCP sockets and inspects key sshd_config directives on DSM 7.x without modifying state.",
+  "description": "Lists listening TCP sockets and inspects key sshd_config directives (PermitRootLogin, KexAlgorithms, HostKey posture) on DSM 7.x without modifying state.",
   "version": "1.0.0",
   "platform": "dsm",
   "language": "sh",
@@ -19,5 +19,5 @@
     "3": "UNKNOWN (socket tool missing/failed or sshd_config unreadable)"
   },
   "tags": ["security", "ssh", "ports", "dsm"],
-  "last_reviewed": "2026-12-21"
+  "last_reviewed": "2026-12-31"
 }
