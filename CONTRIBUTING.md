@@ -30,3 +30,14 @@ shellcheck -s sh scripts/snippets/curl.sh scripts/snippets/ssh_diagnostics.sh sc
 
 1. **Ubuntu** (`ubuntu-latest`): `compileall`, `unittest` (including real-TLS loopback mock DSM E2E and repo structure tests), `tools/validate_repo.py`, `tools/build_catalog.py --check`, `shellcheck -s sh`, and UTF-8 BOM check.
 2. **Windows PowerShell 5.1** (`windows-latest`): `compileall`, `unittest`, MCP stdio check under `cp1252`, and `scripts/snippets/powershell.ps1` parse check.
+
+## Multi-Language & CI Quality Standards
+
+- **Python Offline Tooling (`src/`, `tools/`, `tests/`):**
+  - Keep `pyproject.toml` + `uv.lock` synchronized and run `uv run --offline python` (`compileall`, `tools/validate_repo.py`, `tools/build_catalog.py --check`, `unittest` including `cp1252` MCP stdio verification), while adopting `ruff` (`ruff check` + `ruff format --check`) and `mypy`.
+- **BusyBox POSIX Shell (`scripts/dsm/`, `scripts/snippets/`, `scripts/_templates/`):**
+  - Target strict POSIX/BusyBox `sh` syntax validated with `shellcheck -s sh` and enforce consistent formatting and LF endings via `shfmt -d`.
+- **PowerShell 5.1 & 7.4 (`scripts/snippets/powershell.ps1`):**
+  - Validate against [`PSScriptAnalyzerSettings.psd1`](./PSScriptAnalyzerSettings.psd1) (`5.1` and `7.4`) with `Invoke-ScriptAnalyzer -EnableExit` under both Windows PowerShell 5.1 and PowerShell 7.4 (`pwsh`).
+- **GitHub Actions Security (`zizmor`):**
+  - Pin workflow actions to full 40-char commit SHAs with `permissions: contents: read` and `persist-credentials: false`, retain CodeQL, and audit `.github/workflows/*.yml` with `zizmor`.
