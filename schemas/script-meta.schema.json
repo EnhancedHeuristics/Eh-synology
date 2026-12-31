@@ -1,6 +1,6 @@
 {
   "$schema": "https://json-schema.org/draft/2020-12/schema",
-  "$id": "https://local.titanhold-synology/schemas/script-meta.schema.json",
+  "$id": "https://local.eh-synology/schemas/script-meta.schema.json",
   "title": "Synology DSM Script Metadata",
   "description": "Companion metadata describing a DSM Task Scheduler or SSH script.",
   "type": "object",

@@ -355,7 +355,7 @@ def handle_jsonrpc_message(
             "result": {
                 "protocolVersion": proto,
                 "capabilities": {"tools": {}},
-                "serverInfo": {"name": "titanhold-synology", "version": __version__},
+                "serverInfo": {"name": "eh-synology", "version": __version__},
             },
         }
     if method == "ping":

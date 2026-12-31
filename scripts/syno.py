@@ -1,4 +1,4 @@
-"""Unified CLI entrypoint for titanhold-synology."""
+"""Unified CLI entrypoint for Eh-synology."""
 
 from __future__ import annotations
 

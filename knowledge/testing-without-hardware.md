@@ -1,6 +1,6 @@
 # Testing Without Live Synology Hardware
 
-Unlike UniFi Network Application, Synology DSM is not distributed as a lightweight unprivileged OCI container suitable for standard CI runners. Instead, `titanhold-synology` ships a **full stateful real-TLS loopback Mock DSM 7.x simulator** (`src/syno/mock_server.py` / `scripts/syno_mock_server.py`) covering **all 28 curated `SYNO.*` APIs** and **7 simulation scenarios**.
+Unlike UniFi Network Application, Synology DSM is not distributed as a lightweight unprivileged OCI container suitable for standard CI runners. Instead, `Eh-synology` ships a **full stateful real-TLS loopback Mock DSM 7.x simulator** (`src/syno/mock_server.py` / `scripts/syno_mock_server.py`) covering **all 28 curated `SYNO.*` APIs** and **7 simulation scenarios**.
 
 ## Built-In Scenarios (`--scenario`)
 

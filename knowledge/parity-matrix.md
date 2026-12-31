@@ -1,6 +1,6 @@
 # AI ↔ Human Parity Matrix
 
-Every skill and MCP tool in `titanhold-synology` has a direct human-accessible CLI script, snippet, or guide. Checked automatically by `tests/test_repo_structure.py`.
+Every skill and MCP tool in `Eh-synology` has a direct human-accessible CLI script, snippet, or guide. Checked automatically by `tests/test_repo_structure.py`.
 
 | AI Tool / Skill | Human Equivalent | Primary Reference |
 | :--- | :--- | :--- |

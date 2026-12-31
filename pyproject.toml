@@ -1,5 +1,5 @@
 [project]
-name = "titanhold-synology"
+name = "eh-synology"
 version = "0.1.0"
 description = "Skills, Python WebAPI toolkit, MCP server, DSM ash scripts, blueprints, and knowledge base for Synology NAS (DSM 7.x)."
 readme = "README.md"

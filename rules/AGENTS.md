@@ -1,4 +1,4 @@
-# TitanHold Synology DSM Safety Rules
+# Eh Synology DSM Safety Rules
 
 - Prefer official DSM WebAPI endpoints (`SYNO.API.*`, `SYNO.FileStation.*`, etc.) over undocumented internal `SYNO.Core.*`/`SYNO.Storage.*`/`SYNO.Backup.*` APIs, and always verify against `SYNO.API.Info` on the target NAS.
 - Because DSM routes reads and writes through `/webapi/entry.cgi`, enforce read-only gating on `(api, method)` pairs — never rely on HTTP method alone.

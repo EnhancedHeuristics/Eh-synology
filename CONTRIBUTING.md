@@ -1,4 +1,4 @@
-# Contributing to `titanhold-synology`
+# Contributing to `Eh-synology`
 
 Human-facing counterpart to [AGENTS.md](./AGENTS.md). All contributors — human and AI — follow the same conventions.
 

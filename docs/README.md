@@ -1,6 +1,6 @@
 # Human Operations & Contributor Guides
 
-Every AI agent rule, skill, and MCP tool in `titanhold-synology` has a direct human-accessible guide and CLI equivalent:
+Every AI agent rule, skill, and MCP tool in `Eh-synology` has a direct human-accessible guide and CLI equivalent:
 
 | Human Guide / Tool | AI Equivalent | Purpose |
 | :--- | :--- | :--- |
