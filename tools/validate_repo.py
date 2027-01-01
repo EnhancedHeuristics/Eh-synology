@@ -61,6 +61,11 @@ SYNO_SECRET_PATTERNS = (
 )
 
 SYNO_SECRET_SKIP_PREFIXES = ("tests/", "docs/", "knowledge/")
+PROTECTED_TITLE_RE = re.compile(
+    r"(?:paolucci.{0,180}\bengineers?\b|\bengineers?\b.{0,180}paolucci)",
+    re.IGNORECASE | re.DOTALL,
+)
+TITANHOLD_RE = re.compile(r"titanhold", re.IGNORECASE)
 MD_LINK_RE = re.compile(r"\[[^\]]+\]\(([^)#\s]+)(?:#[^)]*)?\)")
 FENCE_OPEN_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})")
 INLINE_CODE_RE = re.compile(r"(`+)(?!`)(.*?)(?<!`)\1(?!`)")
@@ -236,6 +241,11 @@ def validate(root: Path = ROOT) -> list[str]:
             for pat in SECRET_PATTERNS:
                 if pat.search(text):
                     errors.append(f"{rel}: matched secret pattern {pat.pattern}")
+            if rel != "tools/validate_repo.py":
+                if PROTECTED_TITLE_RE.search(text):
+                    errors.append(f"{rel}: protected title restriction violated")
+                if TITANHOLD_RE.search(text) and rel != "docs/MULTI_FRONTIER_AUDIT_2027-01-01.md":
+                    errors.append(f"{rel}: cross-org TitanHold reference forbidden")
             if (
                 p.suffix != ".example"
                 and not rel.endswith(".env.example")
@@ -374,8 +384,11 @@ def validate(root: Path = ROOT) -> list[str]:
     for md in [p for p in files if p.suffix == ".md"]:
         _validate_markdown_links(md, root_resolved, errors)
 
-    # 6. Catalog freshness (only when validating the real repository root)
+    # 6. Catalog freshness & required governance files (only when validating the real repository root)
     if root_resolved == ROOT.resolve():
+        sec_path = root_resolved / "SECURITY.md"
+        if not sec_path.is_file() or sec_path.stat().st_size == 0:
+            errors.append("SECURITY.md: missing or empty required root security policy")
         cat_path = root_resolved / "docs" / "CATALOG.md"
         if not cat_path.is_file() or cat_path.read_text(encoding="utf-8") != build_catalog.render_catalog():
             errors.append("docs/CATALOG.md: out of date (run tools/build_catalog.py)")

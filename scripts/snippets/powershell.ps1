@@ -41,9 +41,15 @@ function Test-SynoApiInfo {
     }
     if ($PSVersionTable.PSVersion.Major -lt 6) {
         try {
+            $tlsProtocols = [Net.SecurityProtocolType]::Tls12
+            if ([Enum]::IsDefined([Net.SecurityProtocolType], 'Tls13')) {
+                $tlsProtocols = $tlsProtocols -bor [Net.SecurityProtocolType]::Tls13
+            }
             $secProto = [Net.ServicePointManager]::SecurityProtocol
             if ([int]$secProto -ne 0) {
-                [Net.ServicePointManager]::SecurityProtocol = $secProto -bor [Net.SecurityProtocolType]::Tls12
+                [Net.ServicePointManager]::SecurityProtocol = $secProto -bor $tlsProtocols
+            } else {
+                [Net.ServicePointManager]::SecurityProtocol = $tlsProtocols
             }
         } catch {
             [Net.ServicePointManager]::SecurityProtocol = [Net.SecurityProtocolType]::Tls12

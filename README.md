@@ -1,3 +1,11 @@
+<div align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/EnhancedHeuristics/.github/main/brand/wordmark-dark.svg">
+    <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/EnhancedHeuristics/.github/main/brand/wordmark-light.svg">
+    <img alt="Enhanced Heuristics" src="https://raw.githubusercontent.com/EnhancedHeuristics/.github/main/brand/wordmark-dark.svg" width="380">
+  </picture>
+</div>
+
 # Eh-synology
 
 > [!WARNING]
@@ -43,8 +51,13 @@ Eh-synology/
 
 ## Quickstart
 
+```powershell
+# 1. Optional live config on Windows PowerShell 5.1 (never commit .env)
+Copy-Item .env.example .env
+```
+
 ```sh
-# 1. Optional live config (never commit .env)
+# 1. Optional live config on macOS / Linux / Git Bash (never commit .env)
 cp .env.example .env
 
 # 2. Check config readiness offline (or add --online to probe DSM)
@@ -86,4 +99,12 @@ Synology DSM routes reads and writes through `/webapi/entry.cgi` and often uses 
 ## Use as an Antigravity Plugin or Workspace
 
 - **As a workspace**: Open this folder directly — `.agents/skills.json` registers `skills/`, and `AGENTS.md` loads workspace guardrails.
-- **As a plugin**: Copy or symlink this repo into `~/.gemini/config/plugins/eh-synology/`.
+- **As a plugin**: Copy or symlink this repo into `~/.gemini/config/plugins/eh-synology/` (Windows: `%USERPROFILE%\.gemini\config\plugins\eh-synology\`).
+
+## Security
+
+Report vulnerabilities privately via [GitHub Private Vulnerability Reporting](https://github.com/EnhancedHeuristics/Eh-synology/security/advisories/new) or email `security@enhancedheuristics.ca` (see [`SECURITY.md`](SECURITY.md)).
+
+## License
+
+MIT License — Copyright (c) 2026-2027 Andrew D. Paolucci / EnhancedHeuristics.ca. See [`LICENSE`](LICENSE) and [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).

@@ -227,12 +227,17 @@ class SynologyClient:
                     "Allowed only for loopback, private/link-local IPs, single-label, or .local/.lan/.home.arpa/.internal hosts."
                 )
             ctx = ssl.create_default_context()
+            ctx.minimum_version = ssl.TLSVersion.TLSv1_2
             ctx.check_hostname = False
             ctx.verify_mode = ssl.CERT_NONE
             return ctx
         if config.ca_bundle:
-            return ssl.create_default_context(cafile=config.ca_bundle)
-        return ssl.create_default_context()
+            ctx = ssl.create_default_context(cafile=config.ca_bundle)
+            ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+            return ctx
+        ctx = ssl.create_default_context()
+        ctx.minimum_version = ssl.TLSVersion.TLSv1_2
+        return ctx
 
     def _build_opener(self, scheme: str) -> OpenerDirector:
         """Build an opener without ambient proxies, redirects, file/ftp handlers, or unwanted HTTP."""
